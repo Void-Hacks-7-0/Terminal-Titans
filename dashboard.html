@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureFin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div style="width: 100%;">
+        <nav class="container">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="mascot" style="font-size: 2rem;">🐷</span>
+                <h2 style="margin:0;">SecureFin</h2>
+            </div>
+            <div>
+                <span id="welcomeMsg">Hello!</span>
+                <button onclick="logout()" class="btn-danger" style="width: auto; margin:0; margin-left:15px;">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container dashboard-grid">
+            
+            <div class="card">
+                <h3>💸 Add Transaction</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <button onclick="toggleTransType('expense')" id="btnExp" class="btn-secondary">Expense</button>
+                    <button onclick="toggleTransType('income')" id="btnInc">Income</button>
+                </div>
+                <form id="transactionForm">
+                    <input type="number" id="transAmount" placeholder="Amount (₹)" required>
+                    <input type="text" id="transDesc" placeholder="Description" required>
+                    
+                    <div id="expenseFields">
+                        <select id="transCategory">
+                            <option value="food">Food</option>
+                            <option value="travel">Travel</option>
+                            <option value="education">Education</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <select id="transPayment">
+                            <option value="cash">Cash</option>
+                            <option value="upi">UPI</option>
+                            <option value="card">Card</option>
+                        </select>
+                    </div>
+
+                    <div id="incomeFields" style="display:none;">
+                        <select id="incSource">
+                            <option value="salary">Salary</option>
+                            <option value="freelance">Freelance</option>
+                            <option value="scholarship">Scholarship</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <button type="submit">Add Entry ➕</button>
+                </form>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="card stat-box">
+                    <h3>💰 Balance Overview</h3>
+                    <h1 id="totalBalance">₹0</h1>
+                    <div style="display: flex; justify-content: space-around; margin-top: 10px;">
+                        <div>
+                            <small>Income</small>
+                            <div id="statIncome" style="color: #55efc4; font-weight: bold;">+₹0</div>
+                        </div>
+                        <div>
+                            <small>Expenses</small>
+                            <div id="statExpense" style="color: #ff7675; font-weight: bold;">-₹0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="mascot-container" style="margin-bottom: 5px;">
+                        <div class="mascot" style="font-size: 2rem;">💡</div>
+                    </div>
+                    <h3>Finny's Wisdom</h3>
+                    <div id="literacyTip" class="tips-carousel">
+                        Loading tip...
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🚨 Security Center</h3>
+                <div id="fraudAlertsContainer">
+                    <p style="color: #aaa; text-align: center;">No active alerts. You are safe!</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📉 Set Budget Limit</h3>
+                <form id="budgetForm">
+                    <select id="budgetCategory">
+                        <option value="food">Food</option>
+                        <option value="travel">Travel</option>
+                        <option value="entertainment">Entertainment</option>
+                    </select>
+                    <input type="number" id="budgetLimit" placeholder="Monthly Limit (₹)" required>
+                    <button type="submit" class="btn-secondary">Set Budget</button>
+                </form>
+                <div id="budgetDisplay" style="margin-top: 20px;">
+                    </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Init Dashboard
+        if(document.title.includes('Dashboard')) {
+            loadDashboardData();
+        }
+    </script>
+</body>
+</html>
